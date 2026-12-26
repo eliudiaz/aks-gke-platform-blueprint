@@ -1,0 +1,139 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: reference-api-slo-burn-rate
+  namespace: monitoring
+  labels:
+    app.kubernetes.io/part-of: platform-blueprint
+    prometheus: kube-prometheus
+    role: alert-rules
+spec:
+  groups:
+    - name: reference-api.slo.recording
+      interval: 30s
+      rules:
+        - record: slo:reference_api_availability:error_ratio_rate5m
+          expr: |
+            sum(rate(http_server_request_duration_seconds_count{service="reference-api",http_response_status_code=~"5.."}[5m]))
+            /
+            sum(rate(http_server_request_duration_seconds_count{service="reference-api"}[5m]))
+        - record: slo:reference_api_availability:error_ratio_rate30m
+          expr: |
+            sum(rate(http_server_request_duration_seconds_count{service="reference-api",http_response_status_code=~"5.."}[30m]))
+            /
+            sum(rate(http_server_request_duration_seconds_count{service="reference-api"}[30m]))
+        - record: slo:reference_api_availability:error_ratio_rate1h
+          expr: |
+            sum(rate(http_server_request_duration_seconds_count{service="reference-api",http_response_status_code=~"5.."}[1h]))
+            /
+            sum(rate(http_server_request_duration_seconds_count{service="reference-api"}[1h]))
+        - record: slo:reference_api_availability:error_ratio_rate6h
+          expr: |
+            sum(rate(http_server_request_duration_seconds_count{service="reference-api",http_response_status_code=~"5.."}[6h]))
+            /
+            sum(rate(http_server_request_duration_seconds_count{service="reference-api"}[6h]))
+        - record: slo:reference_api_latency:error_ratio_rate5m
+          expr: |
+            1 - (
+              sum(rate(http_server_request_duration_seconds_bucket{service="reference-api",le="0.3"}[5m]))
+              /
+              sum(rate(http_server_request_duration_seconds_count{service="reference-api"}[5m]))
+            )
+        - record: slo:reference_api_latency:error_ratio_rate30m
+          expr: |
+            1 - (
+              sum(rate(http_server_request_duration_seconds_bucket{service="reference-api",le="0.3"}[30m]))
+              /
+              sum(rate(http_server_request_duration_seconds_count{service="reference-api"}[30m]))
+            )
+        - record: slo:reference_api_latency:error_ratio_rate1h
+          expr: |
+            1 - (
+              sum(rate(http_server_request_duration_seconds_bucket{service="reference-api",le="0.3"}[1h]))
+              /
+              sum(rate(http_server_request_duration_seconds_count{service="reference-api"}[1h]))
+            )
+        - record: slo:reference_api_latency:error_ratio_rate6h
+          expr: |
+            1 - (
+              sum(rate(http_server_request_duration_seconds_bucket{service="reference-api",le="0.3"}[6h]))
+              /
+              sum(rate(http_server_request_duration_seconds_count{service="reference-api"}[6h]))
+            )
+    - name: reference-api.slo.alerts
+      rules:
+        # Availability SLO 99.9% => error budget 0.001
+        # Page on 14.4x burn (1h + 5m) and 6x burn (6h + 30m).
+        - alert: ReferenceApiAvailabilityBurnRatePage
+          expr: |
+            (
+              slo:reference_api_availability:error_ratio_rate1h > (14.4 * 0.001)
+              and
+              slo:reference_api_availability:error_ratio_rate5m > (14.4 * 0.001)
+            )
+            or
+            (
+              slo:reference_api_availability:error_ratio_rate6h > (6 * 0.001)
+              and
+              slo:reference_api_availability:error_ratio_rate30m > (6 * 0.001)
+            )
+          for: 2m
+          labels:
+            severity: page
+            slo: availability
+            service: reference-api
+          annotations:
+            summary: Reference API availability error budget is burning too fast
+            description: Multi-window burn-rate page for the 99.9% availability SLO.
+            runbook_url: https://github.com/eliudiaz/aks-gke-platform-blueprint/blob/main/docs/runbooks/slo-burn.md
+        - alert: ReferenceApiAvailabilityBurnRateTicket
+          expr: |
+            slo:reference_api_availability:error_ratio_rate6h > (1 * 0.001)
+            and
+            slo:reference_api_availability:error_ratio_rate30m > (1 * 0.001)
+          for: 15m
+          labels:
+            severity: ticket
+            slo: availability
+            service: reference-api
+          annotations:
+            summary: Reference API availability error budget is eroding
+            description: Ticket-level 1x burn over 6h and 30m for the availability SLO.
+            runbook_url: https://github.com/eliudiaz/aks-gke-platform-blueprint/blob/main/docs/runbooks/slo-burn.md
+        # Latency SLO 95% of requests <= 300ms => error budget 0.05
+        - alert: ReferenceApiLatencyBurnRatePage
+          expr: |
+            (
+              slo:reference_api_latency:error_ratio_rate1h > (14.4 * 0.05)
+              and
+              slo:reference_api_latency:error_ratio_rate5m > (14.4 * 0.05)
+            )
+            or
+            (
+              slo:reference_api_latency:error_ratio_rate6h > (6 * 0.05)
+              and
+              slo:reference_api_latency:error_ratio_rate30m > (6 * 0.05)
+            )
+          for: 2m
+          labels:
+            severity: page
+            slo: latency-p95
+            service: reference-api
+          annotations:
+            summary: Reference API p95 latency error budget is burning too fast
+            description: Multi-window burn-rate page for the 300ms p95 latency SLO.
+            runbook_url: https://github.com/eliudiaz/aks-gke-platform-blueprint/blob/main/docs/runbooks/slo-burn.md
+        - alert: ReferenceApiLatencyBurnRateTicket
+          expr: |
+            slo:reference_api_latency:error_ratio_rate6h > (1 * 0.05)
+            and
+            slo:reference_api_latency:error_ratio_rate30m > (1 * 0.05)
+          for: 15m
+          labels:
+            severity: ticket
+            slo: latency-p95
+            service: reference-api
+          annotations:
+            summary: Reference API p95 latency error budget is eroding
+            description: Ticket-level 1x burn over 6h and 30m for the latency SLO.
+            runbook_url: https://github.com/eliudiaz/aks-gke-platform-blueprint/blob/main/docs/runbooks/slo-burn.md

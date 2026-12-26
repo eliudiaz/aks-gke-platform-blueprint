@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: reference-api
+  namespace: reference
+  labels:
+    app.kubernetes.io/name: reference-api
+data:
+  default.conf: |
+    server {
+      listen 8080;
+      server_name _;
+      root /usr/share/nginx/html;
+      location / {
+        default_type text/plain;
+        return 200 "reference-api ok\n";
+      }
+      location /healthz {
+        default_type text/plain;
+        return 200 "ok\n";
+      }
+      location /readyz {
+        default_type text/plain;
+        return 200 "ready\n";
+      }
+    }

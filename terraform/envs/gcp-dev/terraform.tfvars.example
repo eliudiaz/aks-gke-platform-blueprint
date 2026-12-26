@@ -1,0 +1,7 @@
+# Copy to terraform.tfvars and replace with sandbox values.
+# Never commit service-account keys. CI authenticates with OIDC / Workload Identity Federation.
+
+project_id  = "demo-platform-dev"
+region      = "us-central1"
+zone        = "us-central1-a"
+name_prefix = "platdev"

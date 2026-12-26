@@ -1,0 +1,6 @@
+# Copy to terraform.tfvars and replace with sandbox values.
+# Do not commit real subscription IDs if your org treats them as sensitive.
+
+subscription_id = "00000000-0000-0000-0000-000000000000"
+location        = "eastus"
+name_prefix     = "platdev"

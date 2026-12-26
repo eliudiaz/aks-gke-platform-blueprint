@@ -1,0 +1,72 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  terraform:
+    name: terraform fmt validate tflint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.17.3"
+
+      - name: terraform fmt
+        run: terraform fmt -check -recursive terraform
+
+      - name: terraform validate modules and envs
+        run: |
+          set -euo pipefail
+          for dir in terraform/modules/aks terraform/modules/gke terraform/envs/azure-dev terraform/envs/gcp-dev; do
+            echo "==> ${dir}"
+            terraform -chdir="${dir}" init -backend=false -input=false
+            terraform -chdir="${dir}" validate
+          done
+
+      - uses: terraform-linters/setup-tflint@v4
+        with:
+          tflint_version: v0.66.0
+
+      - name: tflint
+        run: |
+          tflint --init
+          tflint --recursive --config "$(pwd)/.tflint.hcl"
+
+      - name: policy validation
+        run: python3 scripts/policy_check.py
+
+  manifests:
+    name: yaml json kubeconform shellcheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: install validators
+        run: |
+          python3 -m pip install --user yamllint
+          curl -fsSLo /tmp/kubeconform.tgz https://github.com/yannh/kubeconform/releases/download/v0.8.0/kubeconform-linux-amd64.tar.gz
+          tar -xzf /tmp/kubeconform.tgz -C /tmp
+          sudo install /tmp/kubeconform /usr/local/bin/kubeconform
+
+      - name: yamllint
+        run: yamllint -c .yamllint.yml .
+
+      - name: json
+        run: python3 -m json.tool observability/grafana/platform-slo.json >/dev/null
+
+      - name: kubeconform
+        run: |
+          kubeconform -strict -ignore-missing-schemas -summary \
+            gitops/argocd/manifests/reference-service \
+            observability/prometheus
+
+      - name: shellcheck
+        run: shellcheck local/kind/bootstrap.sh scripts/*.sh

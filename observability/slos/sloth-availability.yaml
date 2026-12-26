@@ -1,0 +1,22 @@
+# Optional Sloth rendering of the same availability SLO.
+# Generate Prometheus rules with: sloth generate -i observability/slos/sloth-availability.yaml
+version: prometheus/v1
+service: reference-api
+labels:
+  team: platform
+slos:
+  - name: availability
+    objective: 99.9
+    description: 99.9% of reference-api requests succeed.
+    sli:
+      events:
+        error_query: sum(rate(http_server_request_duration_seconds_count{service="reference-api",http_response_status_code=~"5.."}[{{.window}}]))
+        total_query: sum(rate(http_server_request_duration_seconds_count{service="reference-api"}[{{.window}}]))
+    alerting:
+      name: ReferenceApiAvailability
+      page_alert:
+        labels:
+          severity: page
+      ticket_alert:
+        labels:
+          severity: ticket
