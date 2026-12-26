@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1540" viewBox="0 0 1800 1540" role="img" aria-labelledby="title desc">
+  <title id="title">Multi-cloud private AKS and GKE platform topology</title>
+  <desc id="desc">Multi-cloud private AKS and GKE platform topology</desc>
+  <rect x="0" y="0" width="1800" height="1540" fill="#FFFFFF"/>
+  <rect x="12" y="12" width="1776" height="1516" fill="none" stroke="#D0D7DE" stroke-width="1.5" rx="10"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#3D4C5C"/>
+    </marker>
+  </defs>
+  <rect x="32" y="28" width="1736" height="86" rx="8" fill="#232F3E" stroke="#232F3E" stroke-width="1.25"/>
+  <text x="56" y="62" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="26" font-weight="700" fill="#FFFFFF" text-anchor="start">Multi-cloud Kubernetes platform topology</text>
+  <text x="56" y="92" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="14" font-weight="400" fill="#D6DEE8" text-anchor="start">Private AKS and private GKE landing zones with a shared GitOps and SLO operations plane</text>
+  <rect x="32" y="136" width="328" height="148" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.25"/>
+  <circle cx="54" cy="158" r="12" fill="#232F3E"/>
+  <text x="54" y="162.5" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="74" y="163" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="15" font-weight="700" fill="#1B2430" text-anchor="start">GitHub source of truth</text>
+  <text x="50" y="196" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#4B5563" text-anchor="start">aks-gke-platform-blueprint</text>
+  <text x="50" y="218" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#4B5563" text-anchor="start">Terraform, GitOps, SLOs, runbooks</text>
+  <text x="50" y="248" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#3D4C5C" text-anchor="start">CODEOWNERS: @eliudiaz</text>
+  <rect x="380" y="136" width="328" height="148" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.25"/>
+  <circle cx="402" cy="158" r="12" fill="#232F3E"/>
+  <text x="402" y="162.5" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="422" y="163" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="15" font-weight="700" fill="#1B2430" text-anchor="start">GitHub Actions CI</text>
+  <text x="398" y="196" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#4B5563" text-anchor="start">fmt, validate, tflint, policy</text>
+  <text x="398" y="218" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#4B5563" text-anchor="start">kubeconform, yamllint, shellcheck</text>
+  <text x="398" y="248" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#3D4C5C" text-anchor="start">.github/workflows/ci.yml</text>
+  <rect x="728" y="136" width="328" height="148" rx="8" fill="#FEF3C7" stroke="#B45309" stroke-width="1.25"/>
+  <circle cx="750" cy="158" r="12" fill="#232F3E"/>
+  <text x="750" y="162.5" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="770" y="163" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="15" font-weight="700" fill="#1B2430" text-anchor="start">Keyless OIDC federation</text>
+  <text x="746" y="196" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#4B5563" text-anchor="start">azure/login and google auth</text>
+  <text x="746" y="218" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#4B5563" text-anchor="start">terraform plan only; no cloud keys</text>
+  <text x="746" y="248" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#3D4C5C" text-anchor="start">oidc-azure.yml / oidc-gcp.yml</text>
+  <rect x="1076" y="136" width="328" height="148" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.25"/>
+  <circle cx="1098" cy="158" r="12" fill="#232F3E"/>
+  <text x="1098" y="162.5" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="1118" y="163" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="15" font-weight="700" fill="#1B2430" text-anchor="start">Argo CD GitOps</text>
+  <text x="1094" y="196" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#4B5563" text-anchor="start">Application reference-service</text>
+  <text x="1094" y="218" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#4B5563" text-anchor="start">auto-sync, prune, self-heal</text>
+  <text x="1094" y="248" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#3D4C5C" text-anchor="start">gitops/argocd/apps/</text>
+  <rect x="1424" y="136" width="328" height="148" rx="8" fill="#ECFDF5" stroke="#047857" stroke-width="1.25"/>
+  <circle cx="1446" cy="158" r="12" fill="#232F3E"/>
+  <text x="1446" y="162.5" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+  <text x="1466" y="163" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="15" font-weight="700" fill="#1B2430" text-anchor="start">Local kind profile</text>
+  <text x="1442" y="196" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#4B5563" text-anchor="start">cluster platform-blueprint</text>
+  <text x="1442" y="218" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#4B5563" text-anchor="start">3 nodes; zero cloud spend</text>
+  <text x="1442" y="248" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#3D4C5C" text-anchor="start">local/kind/bootstrap.sh</text>
+  <line x1="360" y1="210" x2="378" y2="210" stroke="#3D4C5C" stroke-width="1.75" marker-end="url(#arrow)"/>
+  <line x1="708" y1="210" x2="726" y2="210" stroke="#3D4C5C" stroke-width="1.75" marker-end="url(#arrow)"/>
+  <line x1="1056" y1="210" x2="1074" y2="210" stroke="#3D4C5C" stroke-width="1.75" marker-end="url(#arrow)"/>
+  <line x1="1404" y1="210" x2="1422" y2="210" stroke="#3D4C5C" stroke-width="1.75" marker-end="url(#arrow)"/>
+  <rect x="32" y="308" width="852" height="700" rx="10" fill="#FFFFFF" stroke="#0B6A9A" stroke-width="2"/>
+  <rect x="32" y="308" width="852" height="48" rx="10" fill="#0B6A9A" stroke="#0B6A9A" stroke-width="1.25"/>
+  <rect x="32" y="340" width="852" height="16" rx="0" fill="#0B6A9A" stroke="#0B6A9A" stroke-width="1.25"/>
+  <circle cx="56" cy="332" r="12" fill="#232F3E"/>
+  <text x="56" y="336.5" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+  <text x="78" y="338" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="start">Azure landing zone  ·  terraform/modules/aks  ·  terraform/envs/azure-dev</text>
+  <rect x="52" y="376" width="812" height="608" rx="8" fill="#FFF1F2" stroke="#BE123C" stroke-width="1.75"/>
+  <text x="72" y="404" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#BE123C" text-anchor="start">Private security perimeter  ·  VNet vnet-platdev  10.10.0.0/16</text>
+  <text x="72" y="426" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#4B5563" text-anchor="start">NSG nsg-platdev-aks on subnet snet-aks  10.10.0.0/20   ·   no node public IPs</text>
+  <rect x="72" y="448" width="368" height="172" rx="8" fill="#E8F3FA" stroke="#0B6A9A" stroke-width="1.25"/>
+  <circle cx="94" cy="472" r="12" fill="#232F3E"/>
+  <text x="94" y="476.5" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">7</text>
+  <text x="114" y="477" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#1B2430" text-anchor="start">Private AKS control plane</text>
+  <text x="90" y="510" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">platdev-aks  ·  Free SKU in azure-dev</text>
+  <text x="90" y="534" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">private_cluster_enabled = true</text>
+  <text x="90" y="558" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">Private DNS zone: System</text>
+  <text x="90" y="582" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">RBAC enabled  ·  Azure Policy on</text>
+  <rect x="456" y="448" width="368" height="172" rx="8" fill="#E8F3FA" stroke="#0B6A9A" stroke-width="1.25"/>
+  <circle cx="478" cy="472" r="12" fill="#232F3E"/>
+  <text x="478" y="476.5" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">8</text>
+  <text x="498" y="477" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#1B2430" text-anchor="start">System node pool</text>
+  <text x="474" y="510" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">Standard_D2s_v5  ·  AzureLinux</text>
+  <text x="474" y="534" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">Autoscaler 1–3  ·  zones 1, 2, 3</text>
+  <text x="474" y="558" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">64 GiB OS disk  ·  max surge 33%</text>
+  <text x="474" y="582" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">Manual node provisioning</text>
+  <rect x="72" y="640" width="368" height="172" rx="8" fill="#E8F3FA" stroke="#0B6A9A" stroke-width="1.25"/>
+  <circle cx="94" cy="664" r="12" fill="#232F3E"/>
+  <text x="94" y="668.5" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">9</text>
+  <text x="114" y="669" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#1B2430" text-anchor="start">Cilium overlay network</text>
+  <text x="90" y="702" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">network_plugin azure + overlay</text>
+  <text x="90" y="726" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">Pods 10.244.0.0/16</text>
+  <text x="90" y="750" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">Services 10.0.0.0/16  ·  DNS 10.0.0.10</text>
+  <text x="90" y="774" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">Network policy: Cilium</text>
+  <rect x="456" y="640" width="368" height="172" rx="8" fill="#E8F3FA" stroke="#0B6A9A" stroke-width="1.25"/>
+  <circle cx="478" cy="664" r="12" fill="#232F3E"/>
+  <text x="478" y="668.5" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">10</text>
+  <text x="498" y="669" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#1B2430" text-anchor="start">Egress and operations</text>
+  <text x="474" y="702" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">outbound_type = loadBalancer</text>
+  <text x="474" y="726" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">Standard Load Balancer SKU</text>
+  <text x="474" y="750" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">Log Analytics  ·  30-day retention</text>
+  <text x="474" y="774" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">Container Insights via OMS agent</text>
+  <rect x="72" y="832" width="368" height="172" rx="8" fill="#FEF3C7" stroke="#B45309" stroke-width="1.25"/>
+  <circle cx="94" cy="856" r="12" fill="#232F3E"/>
+  <text x="94" y="860.5" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">11</text>
+  <text x="114" y="861" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#1B2430" text-anchor="start">Entra Workload ID</text>
+  <text x="90" y="894" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">OIDC issuer enabled</text>
+  <text x="90" y="918" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">User-assigned identity</text>
+  <text x="90" y="942" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">Federated to reference/reference-api</text>
+  <text x="90" y="966" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">Audience api://AzureADTokenExchange</text>
+  <rect x="456" y="832" width="368" height="172" rx="8" fill="#FEF3C7" stroke="#B45309" stroke-width="1.25"/>
+  <circle cx="478" cy="856" r="12" fill="#232F3E"/>
+  <text x="478" y="860.5" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">12</text>
+  <text x="498" y="861" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#1B2430" text-anchor="start">Operator access path</text>
+  <text x="474" y="894" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">API server is private</text>
+  <text x="474" y="918" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">Apply from VNet jump host / Bastion</text>
+  <text x="474" y="942" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">Laptop kubectl is expected to fail</text>
+  <text x="474" y="966" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">kind remains the local debug path</text>
+  <rect x="916" y="308" width="852" height="700" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+  <rect x="916" y="308" width="852" height="48" rx="10" fill="#0F766E" stroke="#0F766E" stroke-width="1.25"/>
+  <rect x="916" y="340" width="852" height="16" rx="0" fill="#0F766E" stroke="#0F766E" stroke-width="1.25"/>
+  <circle cx="940" cy="332" r="12" fill="#232F3E"/>
+  <text x="940" y="336.5" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">13</text>
+  <text x="962" y="338" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="start">GCP landing zone  ·  terraform/modules/gke  ·  terraform/envs/gcp-dev</text>
+  <rect x="936" y="376" width="812" height="608" rx="8" fill="#FFF1F2" stroke="#BE123C" stroke-width="1.75"/>
+  <text x="956" y="404" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#BE123C" text-anchor="start">Private security perimeter  ·  VPC vpc-platdev  ·  custom subnets only</text>
+  <text x="956" y="426" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#4B5563" text-anchor="start">Subnet 10.20.0.0/20  ·  Pods 10.24.0.0/14  ·  Services 10.28.0.0/20  ·  Private Google Access</text>
+  <rect x="956" y="448" width="368" height="172" rx="8" fill="#E6F6F3" stroke="#0F766E" stroke-width="1.25"/>
+  <circle cx="978" cy="472" r="12" fill="#232F3E"/>
+  <text x="978" y="476.5" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">14</text>
+  <text x="998" y="477" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#1B2430" text-anchor="start">Private GKE control plane</text>
+  <text x="974" y="510" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">platdev-gke  ·  zonal us-central1-a</text>
+  <text x="974" y="534" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">Private nodes and private endpoint</text>
+  <text x="974" y="558" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">Master CIDR 172.16.0.0/28</text>
+  <text x="974" y="582" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">Master global access enabled</text>
+  <rect x="1340" y="448" width="368" height="172" rx="8" fill="#E6F6F3" stroke="#0F766E" stroke-width="1.25"/>
+  <circle cx="1362" cy="472" r="12" fill="#232F3E"/>
+  <text x="1362" y="476.5" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">15</text>
+  <text x="1382" y="477" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#1B2430" text-anchor="start">Primary node pool</text>
+  <text x="1358" y="510" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">e2-medium  ·  COS_CONTAINERD</text>
+  <text x="1358" y="534" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">Autoscaler 1–3  ·  pd-balanced 50 GiB</text>
+  <text x="1358" y="558" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">Shielded nodes + secure boot</text>
+  <text x="1358" y="582" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">Auto-repair and auto-upgrade</text>
+  <rect x="956" y="640" width="368" height="172" rx="8" fill="#E6F6F3" stroke="#0F766E" stroke-width="1.25"/>
+  <circle cx="978" cy="664" r="12" fill="#232F3E"/>
+  <text x="978" y="668.5" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">16</text>
+  <text x="998" y="669" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#1B2430" text-anchor="start">Dataplane V2 and identity</text>
+  <text x="974" y="702" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">VPC-native networking</text>
+  <text x="974" y="726" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">ADVANCED_DATAPATH</text>
+  <text x="974" y="750" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">Workload Identity pool</text>
+  <text x="974" y="774" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">Node SA: log/metric writer only</text>
+  <rect x="1340" y="640" width="368" height="172" rx="8" fill="#E6F6F3" stroke="#0F766E" stroke-width="1.25"/>
+  <circle cx="1362" cy="664" r="12" fill="#232F3E"/>
+  <text x="1362" y="668.5" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">17</text>
+  <text x="1382" y="669" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#1B2430" text-anchor="start">Egress via Cloud NAT</text>
+  <text x="1358" y="702" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">Cloud Router rt-platdev</text>
+  <text x="1358" y="726" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">NAT nat-platdev  ·  AUTO_ONLY</text>
+  <text x="1358" y="750" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">Private nodes pull images via NAT</text>
+  <text x="1358" y="774" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">NAT logs: ERRORS_ONLY</text>
+  <rect x="956" y="832" width="368" height="172" rx="8" fill="#FEF3C7" stroke="#B45309" stroke-width="1.25"/>
+  <circle cx="978" cy="856" r="12" fill="#232F3E"/>
+  <text x="978" y="860.5" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">18</text>
+  <text x="998" y="861" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#1B2430" text-anchor="start">Workload Identity binding</text>
+  <text x="974" y="894" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">GCP SA platdev-ref-api</text>
+  <text x="974" y="918" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">roles/iam.workloadIdentityUser</text>
+  <text x="974" y="942" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">Subject reference/reference-api</text>
+  <text x="974" y="966" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">KSA GSA annotation is not in Git</text>
+  <rect x="1340" y="832" width="368" height="172" rx="8" fill="#FEF3C7" stroke="#B45309" stroke-width="1.25"/>
+  <circle cx="1362" cy="856" r="12" fill="#232F3E"/>
+  <text x="1362" y="860.5" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">19</text>
+  <text x="1382" y="861" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#1B2430" text-anchor="start">Operator access path</text>
+  <text x="1358" y="894" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">Public control-plane endpoint off</text>
+  <text x="1358" y="918" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">Apply from VPC / IAP / private runner</text>
+  <text x="1358" y="942" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">deletion_protection false in gcp-dev</text>
+  <text x="1358" y="966" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">REGULAR release channel</text>
+  <rect x="32" y="1032" width="1736" height="292" rx="10" fill="#ECFDF5" stroke="#047857" stroke-width="1.75"/>
+  <circle cx="56" cy="1060" r="12" fill="#232F3E"/>
+  <text x="56" y="1064.5" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">20</text>
+  <text x="78" y="1066" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="16" font-weight="700" fill="#047857" text-anchor="start">Shared GitOps workload and observability / SLO plane</text>
+  <text x="78" y="1090" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#4B5563" text-anchor="start">Same reference-api manifests on kind, AKS, and GKE. Collector, Grafana, and OpenSLO live in-repo; kind bootstrap applies the service and PrometheusRule only.</text>
+  <rect x="52" y="1112" width="324" height="188" rx="8" fill="#FFFFFF" stroke="#047857" stroke-width="1.25"/>
+  <circle cx="74" cy="1136" r="12" fill="#232F3E"/>
+  <text x="74" y="1140.5" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">21</text>
+  <text x="94" y="1141" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#1B2430" text-anchor="start">reference-api</text>
+  <text x="68" y="1172" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">nginx-unprivileged :8080</text>
+  <text x="68" y="1198" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">restricted PSS  ·  non-root</text>
+  <text x="68" y="1224" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">HPA 2–6  ·  PDB minAvailable 1</text>
+  <text x="68" y="1250" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">NetworkPolicy default-deny</text>
+  <rect x="396" y="1112" width="324" height="188" rx="8" fill="#FFFFFF" stroke="#047857" stroke-width="1.25"/>
+  <circle cx="418" cy="1136" r="12" fill="#232F3E"/>
+  <text x="418" y="1140.5" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">22</text>
+  <text x="438" y="1141" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#1B2430" text-anchor="start">OpenTelemetry</text>
+  <text x="412" y="1172" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">OTLP gRPC 4317 / HTTP 4318</text>
+  <text x="412" y="1198" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">memory_limiter + batch</text>
+  <text x="412" y="1224" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">Prometheus exporter :9464</text>
+  <text x="412" y="1250" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">health_check :13133</text>
+  <rect x="740" y="1112" width="324" height="188" rx="8" fill="#FFFFFF" stroke="#047857" stroke-width="1.25"/>
+  <circle cx="762" cy="1136" r="12" fill="#232F3E"/>
+  <text x="762" y="1140.5" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">23</text>
+  <text x="782" y="1141" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#1B2430" text-anchor="start">Prometheus + Grafana</text>
+  <text x="756" y="1172" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">Recording rules 5m/30m/1h/6h</text>
+  <text x="756" y="1198" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">Dashboard Reference API SLOs</text>
+  <text x="756" y="1224" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">Availability and latency SLIs</text>
+  <text x="756" y="1250" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">Burn-rate stat panels</text>
+  <rect x="1084" y="1112" width="324" height="188" rx="8" fill="#FFFFFF" stroke="#047857" stroke-width="1.25"/>
+  <circle cx="1106" cy="1136" r="12" fill="#232F3E"/>
+  <text x="1106" y="1140.5" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">24</text>
+  <text x="1126" y="1141" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#1B2430" text-anchor="start">OpenSLO and Sloth</text>
+  <text x="1100" y="1172" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">Availability target 99.9%</text>
+  <text x="1100" y="1198" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">p95 latency: 95% ≤ 300 ms</text>
+  <text x="1100" y="1224" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">30-day rolling windows</text>
+  <text x="1100" y="1250" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">Sloth availability spec</text>
+  <rect x="1428" y="1112" width="324" height="188" rx="8" fill="#FFFFFF" stroke="#047857" stroke-width="1.25"/>
+  <circle cx="1450" cy="1136" r="12" fill="#232F3E"/>
+  <text x="1450" y="1140.5" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">25</text>
+  <text x="1470" y="1141" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#1B2430" text-anchor="start">Burn-rate and runbooks</text>
+  <text x="1444" y="1172" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">Page 14.4x and 6x windows</text>
+  <text x="1444" y="1198" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">Ticket 1x over 6h and 30m</text>
+  <text x="1444" y="1224" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">docs/runbooks/*.md</text>
+  <text x="1444" y="1250" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">Synthetic postmortem 001</text>
+  <rect x="32" y="1344" width="1736" height="160" rx="8" fill="#F8FAFC" stroke="#D0D7DE" stroke-width="1.25"/>
+  <text x="52" y="1374" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="15" font-weight="700" fill="#1B2430" text-anchor="start">Legend</text>
+  <rect x="52" y="1392" width="18" height="18" rx="3" fill="#232F3E" stroke="#3D4C5C" stroke-width="0.6"/>
+  <text x="80" y="1406" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">Numbered callout; mapped in the README walkthrough</text>
+  <rect x="52" y="1420" width="18" height="18" rx="3" fill="#1D4ED8" stroke="#3D4C5C" stroke-width="0.6"/>
+  <text x="80" y="1434" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">Source control, CI, and GitOps delivery</text>
+  <rect x="52" y="1448" width="18" height="18" rx="3" fill="#B45309" stroke="#3D4C5C" stroke-width="0.6"/>
+  <text x="80" y="1462" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">Identity, federation, and operator access boundary</text>
+  <rect x="620" y="1392" width="18" height="18" rx="3" fill="#BE123C" stroke="#3D4C5C" stroke-width="0.6"/>
+  <text x="648" y="1406" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">Private network / security perimeter</text>
+  <rect x="620" y="1420" width="18" height="18" rx="3" fill="#0B6A9A" stroke="#3D4C5C" stroke-width="0.6"/>
+  <text x="648" y="1434" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">Azure AKS landing-zone resources</text>
+  <rect x="620" y="1448" width="18" height="18" rx="3" fill="#0F766E" stroke="#3D4C5C" stroke-width="0.6"/>
+  <text x="648" y="1462" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">GCP GKE landing-zone resources</text>
+  <rect x="1188" y="1392" width="18" height="18" rx="3" fill="#047857" stroke="#3D4C5C" stroke-width="0.6"/>
+  <text x="1216" y="1406" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">Observability, SLOs, and operability</text>
+  <rect x="1188" y="1420" width="18" height="18" rx="3" fill="#3D4C5C" stroke="#3D4C5C" stroke-width="0.6"/>
+  <text x="1216" y="1434" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">Arrows show the delivery sequence across the top row</text>
+  <rect x="1188" y="1448" width="18" height="18" rx="3" fill="#D0D7DE" stroke="#3D4C5C" stroke-width="0.6"/>
+  <text x="1216" y="1462" font-family="Inter, Noto Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#1B2430" text-anchor="start">White canvas and slate border for GitHub Light and Dark</text>
+</svg>

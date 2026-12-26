@@ -62,6 +62,18 @@ jobs:
       - name: json
         run: python3 -m json.tool observability/grafana/platform-slo.json >/dev/null
 
+      - name: svg
+        run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          svgs = sorted(Path("docs/diagrams").glob("*.svg"))
+          assert svgs, "no SVG diagrams found"
+          for path in svgs:
+              ET.parse(path)
+              print(f"well-formed {path}")
+          PY
+
       - name: kubeconform
         run: |
           kubeconform -strict -ignore-missing-schemas -summary \

@@ -38,6 +38,18 @@ fi
 echo "==> json"
 python3 -m json.tool observability/grafana/platform-slo.json >/dev/null
 
+echo "==> svg"
+python3 - <<'PY'
+import xml.etree.ElementTree as ET
+from pathlib import Path
+svgs = sorted(Path("docs/diagrams").glob("*.svg"))
+if not svgs:
+    raise SystemExit("no SVG diagrams found in docs/diagrams")
+for path in svgs:
+    ET.parse(path)
+    print(f"    well-formed {path}")
+PY
+
 if command -v kubeconform >/dev/null 2>&1; then
   echo "==> kubeconform"
   kubeconform -strict -ignore-missing-schemas -summary \
